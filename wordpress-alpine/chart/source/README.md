@@ -62,7 +62,7 @@ env:
     scheme: https
     title: My WordPress Site
     url: ${scheme}://${domainname}
-    version: 7.1.5
+    version: 7.2
 
 hostAliases:
   enabled: false
