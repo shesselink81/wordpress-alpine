@@ -101,9 +101,12 @@ else
 
   if [ -d "/tmp/updraft/" ]; then
     echo "⬇️  Kopieren van WordPress backup..."
-    mkdir /var/www/html/wp-content/updraft/
-    cp /tmp/updraft/*.zip /var/www/html/wp-content/updraft/
-    cp /tmp/updraft/*.gz /var/www/html/wp-content/updraft/
+    # UpdraftPlus maakt wp-content/updraft/ zelf aan bij activeren; -p voorkomt "File exists".
+    mkdir -p "${WP_PATH}/wp-content/updraft/"
+    # find i.p.v. globs: met set -e faalt cp als er geen .zip of .gz bestanden zijn.
+    find /tmp/updraft/ -maxdepth 1 -type f \( -name '*.zip' -o -name '*.gz' \) \
+      -exec cp {} "${WP_PATH}/wp-content/updraft/" \;
+    echo "✅ $(find "${WP_PATH}/wp-content/updraft/" -maxdepth 1 -type f \( -name '*.zip' -o -name '*.gz' \) | wc -l) backup-bestand(en) gekopieerd."
   fi
 
   if php -d memory_limit=512M /usr/local/bin/wp plugin is-installed hello --path="${WP_PATH}" --allow-root; then
