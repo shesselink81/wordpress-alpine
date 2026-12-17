@@ -45,7 +45,7 @@ This chart deploys:
 | Database      | `mariadb:12.3.4`                                 |
 
 # PHP version
-8.4.28  Patched version PHP2shell CVE's
+8.5.14  Patched for NCSC-2026-0588 (PHP security release 2026-12-17)
 
 ⚙️ Configuration
 
