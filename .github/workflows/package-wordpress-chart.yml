@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   packages: write
+  actions: write   # start static.yml (Pages)
 
 concurrency:
   group: package-wordpress-chart
@@ -87,3 +88,12 @@ jobs:
           git add wordpress-alpine/chart
           git commit -m "chore: package wordpress-alpine chart ${VERSION}"
           git push origin main
+
+      # Pushes made with GITHUB_TOKEN don't trigger workflows (and workflow_run
+      # doesn't fire for runs dispatched that way), so deploy Pages explicitly.
+      # A fresh run each time: re-running a failed Pages run uploads a second
+      # github-pages artifact and the deploy then refuses both.
+      - name: Deploy chart page and repo index
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run static.yml --repo "${{ github.repository }}" --ref main

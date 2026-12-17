@@ -3,18 +3,16 @@ name: Deploy static content to Pages
 
 on:
   # Runs on pushes targeting the default branch
+  # (hand-edited page). Chart releases don't come through here: their commits
+  # are pushed with GITHUB_TOKEN, which triggers no workflows.
   push:
     branches: ["main"]
     paths:
-      - "wordpress-alpine/chart/index.yaml"
+      - "wordpress-alpine/chart/index.html"
 
-  # Runs automatically once the chart packaging workflow succeeds on main
-  workflow_run:
-    workflows: ["Package WordPress Helm Chart"]
-    types: [completed]
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+  # Started by package-wordpress-chart.yml after every packaged chart, and
+  # manually from the Actions tab. (workflow_run did not fire for packaging
+  # runs that auto-tag.yml dispatched with GITHUB_TOKEN.)
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -32,8 +30,6 @@ concurrency:
 jobs:
   # Single deploy job since we're just deploying
   deploy:
-    # When triggered by workflow_run, only proceed if that run succeeded
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
