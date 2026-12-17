@@ -39,8 +39,8 @@ This chart deploys:
 🐳 Container Images
 | Component     | Image                                            |
 | ------------- | ------------------------------------------------ |
-| WordPress FPM | `ghcr.io/shesselink81/wordpress-alpine:7.1.5.4` |
-| Nginx         | `ghcr.io/shesselink81/nginx-alpine:7.1.5.4`     |
+| WordPress FPM | `ghcr.io/shesselink81/wordpress-alpine:7.2.0.0` |
+| Nginx         | `ghcr.io/shesselink81/nginx-alpine:7.2.0.0`     |
 | Init (WP-CLI) | `wordpress:cli-php8.6`                           |
 | Database      | `mariadb:12.3.4`                                 |
 
