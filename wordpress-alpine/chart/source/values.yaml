@@ -1,6 +1,6 @@
 image:
-  fpm: ghcr.io/shesselink81/wordpress-alpine:7.1.5.3
-  nginx: ghcr.io/shesselink81/nginx-alpine:7.1.5.3
+  fpm: ghcr.io/shesselink81/wordpress-alpine:7.1.5.4
+  nginx: ghcr.io/shesselink81/nginx-alpine:7.1.5.4
   init: wordpress:cli-php8.5
 
 imagePullSecrets: []
