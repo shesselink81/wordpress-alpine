@@ -37,7 +37,7 @@ jobs:
 
       - name: Maak Pull Request aan als er wijzigingen zijn
         if: github.event.inputs.dry_run != 'true'
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: update/docker-images-${{ github.run_id }}
