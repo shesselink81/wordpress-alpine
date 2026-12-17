@@ -1,0 +1,80 @@
+name: PHP security update
+
+# Opens a heads-up issue when php.net announces an upcoming security release,
+# and rebuilds the images as soon as the wordpress base image ships a newer
+# PHP patch release. See .github/scripts/php-security-update.sh.
+
+on:
+  schedule:
+    - cron: '23 */2 * * *'   # every 2 hours
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only report, change nothing'
+        type: boolean
+        default: false
+
+concurrency:
+  group: php-security-update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # push the PHP_MIN_VERSION bump to main
+      actions: write    # start auto-tag.yml
+      issues: write     # heads-up / close issues
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check php.net and base image
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: bash .github/scripts/php-security-update.sh
+
+      - name: Commit and push
+        id: push
+        if: steps.check.outputs.updated == 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add wordpress-alpine
+          git commit -m "fix: rebuild wordpress-alpine on PHP ${VERSION}"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git pull --rebase origin main
+          done
+          echo "::error::Could not push PHP ${VERSION} update to main"
+          exit 1
+
+      # Pushes made with GITHUB_TOKEN don't trigger workflows, so start the
+      # release (tag, image builds, chart update + packaging) explicitly.
+      - name: Start release
+        if: steps.check.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run auto-tag.yml --repo "${{ github.repository }}" --ref main
+
+      - name: Close heads-up issues
+        if: steps.check.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          gh issue list --state open --search '"PHP security release announced" in:title' --json number --jq '.[].number' \
+            | while read -r n; do
+                gh issue close "$n" --comment "Base image now ships PHP ${VERSION}. Release started: images are rebuilt by auto-tag.yml and the Helm chart is updated and packaged afterwards."
+              done || true
