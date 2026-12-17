@@ -217,8 +217,10 @@ $latestWp = Get-LatestWordPressVersion
 if ($latestWp -and $curAppVersion) {
     Write-Info "Huidig: $curAppVersion  |  Nieuwste: $latestWp"
     if ((Compare-SemVer $latestWp $curAppVersion) -gt 0) {
+        # WordPress publiceert x.y.0 als "x.y"; auto-tag.yml verwacht appVersion x.y.z.
+        $latestWpApp = if (($latestWp -split '\.').Count -lt 3) { "$latestWp.0" } else { $latestWp }
         Update-FileText 'wordpress-alpine\chart\source\Chart.yaml' `
-            "appVersion: `"$curAppVersion`"" "appVersion: `"$latestWp`"" 'Chart.yaml appVersion'
+            "appVersion: `"$curAppVersion`"" "appVersion: `"$latestWpApp`"" 'Chart.yaml appVersion'
 
         if ($curWpVersion) {
             Update-FileText 'wordpress-alpine\chart\source\values.yaml' `

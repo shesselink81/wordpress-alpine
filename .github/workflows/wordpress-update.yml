@@ -1,0 +1,67 @@
+name: WordPress update
+
+# Picks up new WordPress releases from api.wordpress.org, updates the version
+# in the chart, compose and image files, pushes to main and starts the release
+# (auto-tag.yml: tag, image builds, chart image tags + packaging -> index.yaml,
+# repo description). See .github/scripts/wordpress-update.sh.
+
+on:
+  schedule:
+    - cron: '41 */6 * * *'   # every 6 hours
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only report, change nothing'
+        type: boolean
+        default: false
+
+concurrency:
+  group: wordpress-update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # push the version bump to main
+      actions: write    # start auto-tag.yml
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Check wordpress.org
+        id: check
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: bash .github/scripts/wordpress-update.sh
+
+      - name: Commit and push
+        if: steps.check.outputs.updated == 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md wordpress-alpine
+          git commit -m "chore: update WordPress to ${VERSION}"
+          for _ in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git pull --rebase origin main
+          done
+          echo "::error::Could not push WordPress ${VERSION} update to main"
+          exit 1
+
+      # Pushes made with GITHUB_TOKEN don't trigger workflows, so start the
+      # release explicitly. auto-tag.yml also runs update-description.yml.
+      - name: Start release
+        if: steps.check.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run auto-tag.yml --repo "${{ github.repository }}" --ref main
