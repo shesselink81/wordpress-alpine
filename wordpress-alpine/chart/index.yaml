@@ -3,7 +3,32 @@ entries:
   wordpress-alpine:
   - apiVersion: v2
     appVersion: 7.2.0
-    created: "2026-12-17T20:53:47.879065035Z"
+    created: "2026-12-17T23:54:30.371297351Z"
+    dependencies:
+    - condition: memcached.enabled
+      name: memcached
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.14.14
+    - condition: mariadb.enabled
+      name: mariadb
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.17.0
+    description: WordPress FPM + Nginx + Init + MariaDB (alpine)
+    digest: fdcab8be287890c7c9c29b396297821bcb18f5a4622e4615a4bb2385dc195e37
+    home: https://github.com/shesselink81/wordpress-apache/tree/main/wordpress-alpine/chart
+    icon: https://raw.githubusercontent.com/slydlake/helm-charts/refs/heads/main/charts/wordpress/app.png
+    maintainers:
+    - name: shesselink81
+    name: wordpress-alpine
+    sources:
+    - https://github.com/shesselink81/wordpress-apache/tree/main/wordpress-alpine/chart
+    type: application
+    urls:
+    - wordpress-alpine-1.6.7.tgz
+    version: 1.6.7
+  - apiVersion: v2
+    appVersion: 7.2.0
+    created: "2026-12-17T23:54:30.36802375Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -28,7 +53,7 @@ entries:
     version: 1.6.6
   - apiVersion: v2
     appVersion: 7.2.0
-    created: "2026-12-17T20:53:47.875289863Z"
+    created: "2026-12-17T23:54:30.363814962Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -53,7 +78,7 @@ entries:
     version: 1.6.5
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.870409591Z"
+    created: "2026-12-17T23:54:30.360519379Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -78,7 +103,7 @@ entries:
     version: 1.6.4
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.866492867Z"
+    created: "2026-12-17T23:54:30.356090022Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -103,7 +128,7 @@ entries:
     version: 1.6.3
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.861363633Z"
+    created: "2026-12-17T23:54:30.352616735Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -128,7 +153,7 @@ entries:
     version: 1.6.2
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.857538286Z"
+    created: "2026-12-17T23:54:30.348270649Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -153,7 +178,7 @@ entries:
     version: 1.6.1
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.852697974Z"
+    created: "2026-12-17T23:54:30.344726463Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -178,7 +203,7 @@ entries:
     version: 1.6.0
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.824101426Z"
+    created: "2026-12-17T23:54:30.318258682Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -203,7 +228,7 @@ entries:
     version: 1.5.31
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.819607349Z"
+    created: "2026-12-17T23:54:30.313165632Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -228,7 +253,7 @@ entries:
     version: 1.5.30
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.8115247Z"
+    created: "2026-12-17T23:54:30.305459114Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -253,7 +278,7 @@ entries:
     version: 1.5.29
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.807854417Z"
+    created: "2026-12-17T23:54:30.300532932Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -278,7 +303,7 @@ entries:
     version: 1.5.28
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.803130974Z"
+    created: "2026-12-17T23:54:30.29583783Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -303,7 +328,7 @@ entries:
     version: 1.5.27
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-17T20:53:47.799441639Z"
+    created: "2026-12-17T23:54:30.291372964Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -328,7 +353,7 @@ entries:
     version: 1.5.26
   - apiVersion: v2
     appVersion: 7.1.4
-    created: "2026-12-17T20:53:47.794475605Z"
+    created: "2026-12-17T23:54:30.288131517Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -353,7 +378,7 @@ entries:
     version: 1.5.25
   - apiVersion: v2
     appVersion: 7.1.4
-    created: "2026-12-17T20:53:47.790784657Z"
+    created: "2026-12-17T23:54:30.283958349Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -378,7 +403,7 @@ entries:
     version: 1.5.24
   - apiVersion: v2
     appVersion: 7.1.4
-    created: "2026-12-17T20:53:47.785982217Z"
+    created: "2026-12-17T23:54:30.280416586Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -403,7 +428,7 @@ entries:
     version: 1.5.23
   - apiVersion: v2
     appVersion: 7.1.3
-    created: "2026-12-17T20:53:47.781341665Z"
+    created: "2026-12-17T23:54:30.276605305Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -428,7 +453,7 @@ entries:
     version: 1.5.22
   - apiVersion: v2
     appVersion: 7.1.3
-    created: "2026-12-17T20:53:47.777257107Z"
+    created: "2026-12-17T23:54:30.273206504Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -453,7 +478,7 @@ entries:
     version: 1.5.21
   - apiVersion: v2
     appVersion: 7.1.3
-    created: "2026-12-17T20:53:47.772323227Z"
+    created: "2026-12-17T23:54:30.268982285Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -478,7 +503,7 @@ entries:
     version: 1.5.20
   - apiVersion: v2
     appVersion: 7.1.2
-    created: "2026-12-17T20:53:47.764078303Z"
+    created: "2026-12-17T23:54:30.262070112Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -503,7 +528,7 @@ entries:
     version: 1.5.19
   - apiVersion: v2
     appVersion: 7.1.0
-    created: "2026-12-17T20:53:47.760451912Z"
+    created: "2026-12-17T23:54:30.258405246Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -528,7 +553,7 @@ entries:
     version: 1.5.18
   - apiVersion: v2
     appVersion: 7.0.4
-    created: "2026-12-17T20:53:47.755775943Z"
+    created: "2026-12-17T23:54:30.255364898Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -553,7 +578,7 @@ entries:
     version: 1.5.17
   - apiVersion: v2
     appVersion: 7.0.4
-    created: "2026-12-17T20:53:47.752226808Z"
+    created: "2026-12-17T23:54:30.251589723Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -578,7 +603,7 @@ entries:
     version: 1.5.16
   - apiVersion: v2
     appVersion: 7.0.4
-    created: "2026-12-17T20:53:47.747616596Z"
+    created: "2026-12-17T23:54:30.248631514Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -603,7 +628,7 @@ entries:
     version: 1.5.15
   - apiVersion: v2
     appVersion: 7.0.4
-    created: "2026-12-17T20:53:47.743864704Z"
+    created: "2026-12-17T23:54:30.244861316Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -628,7 +653,7 @@ entries:
     version: 1.5.14
   - apiVersion: v2
     appVersion: 7.0.4
-    created: "2026-12-17T20:53:47.73920562Z"
+    created: "2026-12-17T23:54:30.241945427Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -653,7 +678,7 @@ entries:
     version: 1.5.13
   - apiVersion: v2
     appVersion: 7.0.4
-    created: "2026-12-17T20:53:47.734690616Z"
+    created: "2026-12-17T23:54:30.238192433Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -678,7 +703,7 @@ entries:
     version: 1.5.12
   - apiVersion: v2
     appVersion: 7.0.4
-    created: "2026-12-17T20:53:47.731227377Z"
+    created: "2026-12-17T23:54:30.235226014Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -703,7 +728,7 @@ entries:
     version: 1.5.11
   - apiVersion: v2
     appVersion: 7.0.3
-    created: "2026-12-17T20:53:47.726754213Z"
+    created: "2026-12-17T23:54:30.231492162Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -728,7 +753,7 @@ entries:
     version: 1.5.10
   - apiVersion: v2
     appVersion: 7.0.3
-    created: "2026-12-17T20:53:47.848038691Z"
+    created: "2026-12-17T23:54:30.340605382Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -753,7 +778,7 @@ entries:
     version: 1.5.9
   - apiVersion: v2
     appVersion: 7.0.3
-    created: "2026-12-17T20:53:47.844642351Z"
+    created: "2026-12-17T23:54:30.336795625Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -778,7 +803,7 @@ entries:
     version: 1.5.8
   - apiVersion: v2
     appVersion: 7.0.3
-    created: "2026-12-17T20:53:47.840209485Z"
+    created: "2026-12-17T23:54:30.333851953Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -803,7 +828,7 @@ entries:
     version: 1.5.7
   - apiVersion: v2
     appVersion: 7.0.3
-    created: "2026-12-17T20:53:47.83673403Z"
+    created: "2026-12-17T23:54:30.329502418Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -828,7 +853,7 @@ entries:
     version: 1.5.6
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.83212792Z"
+    created: "2026-12-17T23:54:30.326558355Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -853,7 +878,7 @@ entries:
     version: 1.5.5
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.828640861Z"
+    created: "2026-12-17T23:54:30.322742259Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -878,7 +903,7 @@ entries:
     version: 1.5.4
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.815880323Z"
+    created: "2026-12-17T23:54:30.308455773Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -903,7 +928,7 @@ entries:
     version: 1.5.3
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.768725258Z"
+    created: "2026-12-17T23:54:30.265860071Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -928,7 +953,7 @@ entries:
     version: 1.5.2
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.723358364Z"
+    created: "2026-12-17T23:54:30.228521656Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -953,7 +978,7 @@ entries:
     version: 1.5.1
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.718777255Z"
+    created: "2026-12-17T23:54:30.224655029Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -978,7 +1003,7 @@ entries:
     version: 1.5.0
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.715351214Z"
+    created: "2026-12-17T23:54:30.221427124Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -1003,7 +1028,7 @@ entries:
     version: 1.4.22
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.710607531Z"
+    created: "2026-12-17T23:54:30.217415578Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -1028,7 +1053,7 @@ entries:
     version: 1.4.21
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.706643742Z"
+    created: "2026-12-17T23:54:30.214458355Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -1053,7 +1078,7 @@ entries:
     version: 1.4.20
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.702689111Z"
+    created: "2026-12-17T23:54:30.210590319Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -1078,7 +1103,7 @@ entries:
     version: 1.4.19
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.698372523Z"
+    created: "2026-12-17T23:54:30.207450271Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -1103,7 +1128,7 @@ entries:
     version: 1.4.18
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.694897807Z"
+    created: "2026-12-17T23:54:30.203484925Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -1128,7 +1153,7 @@ entries:
     version: 1.4.17
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.690523741Z"
+    created: "2026-12-17T23:54:30.200433539Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -1153,7 +1178,7 @@ entries:
     version: 1.4.16
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.686919263Z"
+    created: "2026-12-17T23:54:30.196614643Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -1178,7 +1203,7 @@ entries:
     version: 1.4.15
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-17T20:53:47.682253579Z"
+    created: "2026-12-17T23:54:30.192758046Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -1203,7 +1228,7 @@ entries:
     version: 1.4.14
   - apiVersion: v2
     appVersion: 7.0.1
-    created: "2026-12-17T20:53:47.678617938Z"
+    created: "2026-12-17T23:54:30.189794044Z"
     dependencies:
     - condition: memcached.enabled
       name: memcached
@@ -1226,4 +1251,4 @@ entries:
     urls:
     - wordpress-alpine-1.4.12.tgz
     version: 1.4.12
-generated: "2026-12-17T20:53:47.673326825Z"
+generated: "2026-12-17T23:54:30.186526901Z"
