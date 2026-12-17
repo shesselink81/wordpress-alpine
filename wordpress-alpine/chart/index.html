@@ -72,7 +72,7 @@
     <h2>🧠 Architecture</h2>
     <p>This chart deploys:</p>
     <ul>
-      <li>WordPress PHP-FPM (Alpine), PHP 8.5.14 (patched for NCSC-2026-0588)</li>
+      <li>WordPress PHP-FPM (Alpine), PHP 8.5.14</li>
       <li>Nginx as frontend</li>
       <li>Init container using WP-CLI (WordPress setup & config)</li>
       <li>MariaDB (Alpine)</li>
@@ -104,11 +104,15 @@
         </tr>
         <tr>
           <td>Init (WP-CLI)</td>
-          <td><code>wordpress:cli-php8.6</code></td>
+          <td><code>wordpress:cli-php8.5</code></td>
         </tr>
         <tr>
           <td>Database</td>
-          <td><code>mariadb:12.3.4</code></td>
+          <td><code>mariadb:13.0.2</code></td>
+        </tr>
+        <tr>
+          <td>Memcached</td>
+          <td><code>memcached:1.6.45</code></td>
         </tr>
       </tbody>
     </table>

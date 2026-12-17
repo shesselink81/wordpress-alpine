@@ -37,15 +37,16 @@ This chart deploys:
 - - Database data
 
 🐳 Container Images
-| Component     | Image                                            |
-| ------------- | ------------------------------------------------ |
+| Component     | Image                                           |
+| ------------- | ----------------------------------------------- |
 | WordPress FPM | `ghcr.io/shesselink81/wordpress-alpine:7.2.0.0` |
 | Nginx         | `ghcr.io/shesselink81/nginx-alpine:7.2.0.0`     |
-| Init (WP-CLI) | `wordpress:cli-php8.6`                           |
-| Database      | `mariadb:12.3.4`                                 |
+| Init (WP-CLI) | `wordpress:cli-php8.5`                          |
+| Database      | `mariadb:13.0.2`                                |
+| Memcached     | `memcached:1.6.45`                              |
 
 # PHP version
-8.5.14  Patched for NCSC-2026-0588 (PHP security release 2026-12-17)
+8.5.14
 
 ⚙️ Configuration
 

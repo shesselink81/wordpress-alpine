@@ -34,6 +34,11 @@ jobs:
       - name: Build chart dependencies
         run: helm dependency build wordpress-alpine/chart/source
 
+      # Image table, PHP version and wp.version example in the chart README and
+      # the web page (index.html) are generated from what the chart deploys.
+      - name: Sync chart README and index.html
+        run: python3 .github/scripts/sync-chart-docs.py
+
       - name: Bump chart version if already packaged
         id: bump
         run: |
