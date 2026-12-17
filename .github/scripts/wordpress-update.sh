@@ -3,7 +3,8 @@
 #
 # Reads the latest release from api.wordpress.org and compares it with the
 # chart appVersion. When newer, it writes the new version to every file that
-# carries it; the caller commits, pushes and starts auto-tag.yml (image
+# carries it (chart README / index.html follow via sync-chart-docs.py when the
+# chart is packaged); the caller commits, pushes and starts auto-tag.yml (image
 # builds, chart image tags + packaging -> index.yaml, repo description).
 #
 # WordPress publishes x.y.0 releases as "x.y" (wordpress-7.2.0.tar.gz does not
@@ -17,8 +18,6 @@ set -euo pipefail
 
 CHART="wordpress-alpine/chart/source/Chart.yaml"
 VALUES="wordpress-alpine/chart/source/values.yaml"
-CHART_README="wordpress-alpine/chart/source/README.md"
-CHART_HTML="wordpress-alpine/chart/index.html"
 ROOT_README="README.md"
 ENV_FILE="wordpress-alpine/.env"
 DOCKERFILE="wordpress-alpine/Dockerfile"
@@ -72,7 +71,6 @@ fi
 MINOR=$(echo "$LATEST" | cut -d. -f1-2)
 sed -i -E "s/^appVersion: .*/appVersion: \"$NEW_APP\"/" "$CHART"
 sed -i -E "s/^(    version: )\"$CUR_WP\"/\1\"$LATEST\"/" "$VALUES"
-sed -i -E "s/^(    version: )$CUR_WP\$/\1$LATEST/" "$CHART_README" "$CHART_HTML"
 sed -i -E "s/^(\* Wordpress version: +)[0-9.]+/\1$MINOR/" "$ROOT_README"
 sed -i -E "s/^WORDPRESS_VERSION=.*/WORDPRESS_VERSION=$LATEST/" "$ENV_FILE"
 sed -i -E "s/^ARG WORDPRESS_VERSION=\"[0-9.]+\"/ARG WORDPRESS_VERSION=\"$LATEST\"/" "$DOCKERFILE"
@@ -82,8 +80,6 @@ sed -i -E "s/(Custom wordpress )[0-9.]+( image)/\1$LATEST\2/" "$DOCKERFILE"
 check() { grep -qE "$2" "$1" || { echo "::error::$1 was not updated (expected /$2/)"; exit 1; }; }
 check "$CHART"        "^appVersion: \"$NEW_APP\"$"
 check "$VALUES"       "^    version: \"$LATEST\""
-check "$CHART_README" "^    version: $LATEST\$"
-check "$CHART_HTML"   "^    version: $LATEST\$"
 check "$ROOT_README"  "^\* Wordpress version: +$MINOR\$"
 check "$ENV_FILE"     "^WORDPRESS_VERSION=$LATEST\$"
 check "$DOCKERFILE"   "^ARG WORDPRESS_VERSION=\"$LATEST\""

@@ -209,6 +209,14 @@ $curWpVersion     = if ($valuesYamlText   -match 'version:\s+"?([\d.]+)"?')     
 $curReadmeWpVer   = if ($rootReadme       -match 'Wordpress version:\s+(\S+)')       { $Matches[1] } else { $null }
 $curReadmePhpVer  = if ($rootReadme       -match 'PHP version:\s+(\S+)')             { $Matches[1] } else { $null }
 
+# Chart README en index.html worden bij elke chart-packaging gegenereerd uit de
+# chart zelf (.github/scripts/sync-chart-docs.py). Hier niet meer apart bijwerken,
+# anders lopen ze uit de pas met wat de chart werkelijk deployt.
+$chartReadme = ''
+$curMariaDBReadme = $null; $curWpReadmeEx = $null
+$curCliTagHtml = $null; $curMariaDBHtml = $null; $curWpHtmlEx = $null
+$curWpFpmHtml = $null; $curWpFpmHtmlImg = $null; $curNginxHtml = $null; $curNginxHtmlImg = $null
+
 # ----------- 1. WordPress appVersion -----------------------------------------
 
 Write-Header 'WordPress versie (appVersion)'

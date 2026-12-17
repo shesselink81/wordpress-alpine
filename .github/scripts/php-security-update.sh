@@ -5,8 +5,8 @@
 #    ("Upcoming Critical PHP Security Release"). A recent announcement
 #    opens a heads-up GitHub issue (once per announcement).
 # 2. Once Docker Hub has rebuilt the base image (FROM in the Dockerfile) with
-#    a newer PHP than PHP_MIN_VERSION, raise PHP_MIN_VERSION and the PHP
-#    version in the chart docs, and commit. The caller pushes the commit and
+#    a newer PHP than PHP_MIN_VERSION, raise PHP_MIN_VERSION (the chart docs
+#    follow via sync-chart-docs.py when the chart is packaged). The caller pushes the commit and
 #    starts auto-tag.yml, which builds the images and updates the chart.
 #
 # Env:
@@ -16,8 +16,6 @@
 set -euo pipefail
 
 DOCKERFILE="wordpress-alpine/Dockerfile"
-CHART_README="wordpress-alpine/chart/source/README.md"
-CHART_HTML="wordpress-alpine/chart/index.html"
 DRY_RUN="${DRY_RUN:-false}"
 MAX_AGE="${ANNOUNCE_MAX_AGE_DAYS:-14}"
 OUT="${GITHUB_OUTPUT:-/dev/null}"
@@ -107,8 +105,6 @@ fi
 
 sed -i -E "s/^ARG PHP_MIN_VERSION=\"[0-9.]+\"/ARG PHP_MIN_VERSION=\"$BASE_PHP\"/" "$DOCKERFILE"
 sed -i -E "s/^# Minimum PHP patch level:.*/# Minimum PHP patch level: the base image must ship at least this PHP (auto-updated by php-security-update.yml)./" "$DOCKERFILE"
-sed -i -E "/^# PHP version$/{n;s/^[0-9]+\.[0-9]+\.[0-9]+ .*/$BASE_PHP  Latest PHP patch release in the base image (auto-updated)/}" "$CHART_README"
-sed -i -E "s#(<li>WordPress PHP-FPM \(Alpine\)), PHP [0-9.]+[^<]*</li>#\1, PHP $BASE_PHP</li>#" "$CHART_HTML"
 git --no-pager diff --stat
 
 echo "updated=true" >> "$OUT"
