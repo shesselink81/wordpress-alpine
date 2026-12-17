@@ -17,12 +17,12 @@ jobs:
 
     steps:
       - name: Checkout wordpress-apache
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: Checkout dockerfiles tools
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: shesselink81/static-sites
           path: .dockerfiles-tools
