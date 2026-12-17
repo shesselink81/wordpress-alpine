@@ -74,8 +74,10 @@ jobs:
   build-wordpress:
     name: Build wordpress-alpine
     needs: tag
+    # contents: write is only the ceiling for the called workflow's release job
+    # (skipped here); its build job requests contents: read.
     permissions:
-      contents: read
+      contents: write
       packages: write
       attestations: write
       id-token: write
@@ -86,8 +88,10 @@ jobs:
   build-nginx:
     name: Build nginx-alpine
     needs: tag
+    # contents: write is only the ceiling for the called workflow's release job
+    # (skipped here); its build job requests contents: read.
     permissions:
-      contents: read
+      contents: write
       packages: write
       attestations: write
       id-token: write
