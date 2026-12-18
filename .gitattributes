@@ -1,0 +1,2 @@
+# Shell scripts are bind-mounted into Linux containers (docker-compose): keep LF on Windows too.
+*.sh text eol=lf
