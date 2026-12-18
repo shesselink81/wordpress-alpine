@@ -42,8 +42,8 @@ This chart deploys:
 | WordPress FPM | `ghcr.io/shesselink81/wordpress-alpine:7.2.0.3` |
 | Nginx         | `ghcr.io/shesselink81/nginx-alpine:7.2.0.3`     |
 | Init (WP-CLI) | `wordpress:cli-php8.5`                          |
-| Database      | `mariadb:13.0.2`                                |
-| Memcached     | `memcached:1.6.45`                              |
+| Database      | `mariadb:13.1.2`                                |
+| Memcached     | `memcached:1.6.46`                              |
 
 # PHP version
 8.5.14
