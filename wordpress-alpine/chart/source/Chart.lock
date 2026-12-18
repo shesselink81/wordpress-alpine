@@ -1,9 +1,9 @@
 dependencies:
 - name: memcached
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.14.14
+  version: 0.14.15
 - name: mariadb
   repository: oci://registry-1.docker.io/cloudpirates
-  version: 0.17.0
-digest: sha256:79d173be18385e2b1e3daf0fe15020e12d97c4305c74e828672ef5b7df2a01ff
-generated: "2026-11-21T02:16:28.5687207+01:00"
+  version: 0.18.1
+digest: sha256:87084ff95831b1b159fa5d047e30d30974566c3218b785ad2be7e11395435ecb
+generated: "2026-12-18T02:04:02.910391+01:00"
