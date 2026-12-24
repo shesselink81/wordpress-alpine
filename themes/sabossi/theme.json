@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": { "contentSize": "42rem", "wideSize": "80rem" },
+    "color": {
+      "defaultPalette": false, "defaultGradients": false, "defaultDuotone": false,
+      "palette": [
+        { "slug": "nacht", "name": "Nacht", "color": "#0f1a1e" },
+        { "slug": "paneel", "name": "Paneel", "color": "#17262c" },
+        { "slug": "lijn", "name": "Lijn", "color": "#34505a" },
+        { "slug": "mist", "name": "Mist", "color": "#a3b8bd" },
+        { "slug": "zout", "name": "Zout", "color": "#e8f0ef" },
+        { "slug": "vuur", "name": "Vuur", "color": "#ff5a36" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        { "slug": "anybody", "name": "Anybody", "fontFamily": "Anybody, 'Arial Narrow', sans-serif",
+          "fontFace": [{ "fontFamily": "Anybody", "fontWeight": "100 900", "fontStretch": "50% 150%", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/anybody-latin-wdth-normal.woff2"] }] },
+        { "slug": "instrument", "name": "Instrument Sans", "fontFamily": "'Instrument Sans', system-ui, sans-serif",
+          "fontFace": [{ "fontFamily": "Instrument Sans", "fontWeight": "400 700", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/instrument-sans-latin-wght-normal.woff2"] }] }
+      ],
+      "fontSizes": [
+        { "slug": "klein", "name": "Klein", "size": "0.9375rem" },
+        { "slug": "basis", "name": "Basis", "size": "1.125rem" },
+        { "slug": "groot", "name": "Groot", "size": "clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem)" },
+        { "slug": "kop", "name": "Kop", "size": "clamp(2.25rem, 1.6rem + 3vw, 4rem)" }
+      ]
+    }
+  },
+  "styles": {
+    "color": { "background": "var(--wp--preset--color--nacht)", "text": "var(--wp--preset--color--zout)" },
+    "typography": { "fontFamily": "var(--wp--preset--font-family--instrument)", "fontSize": "var(--wp--preset--font-size--basis)", "lineHeight": "1.6" },
+    "spacing": { "blockGap": "1.5rem", "padding": { "left": "clamp(1rem, 4vw, 3rem)", "right": "clamp(1rem, 4vw, 3rem)" } },
+    "elements": {
+      "heading": { "typography": { "fontFamily": "var(--wp--preset--font-family--anybody)", "fontWeight": "800", "lineHeight": "1.05" } },
+      "h1": { "typography": { "fontSize": "var(--wp--preset--font-size--kop)" } },
+      "h2": { "typography": { "fontSize": "var(--wp--preset--font-size--kop)" } },
+      "h3": { "typography": { "fontSize": "var(--wp--preset--font-size--groot)" } },
+      "link": { "color": { "text": "currentColor" }, ":hover": { "color": { "text": "var(--wp--preset--color--vuur)" } } },
+      "button": {
+        "color": { "background": "var(--wp--preset--color--vuur)", "text": "var(--wp--preset--color--nacht)" },
+        "border": { "radius": "0" },
+        "typography": { "fontWeight": "700", "fontSize": "var(--wp--preset--font-size--basis)" },
+        "spacing": { "padding": { "top": "0.8rem", "bottom": "0.8rem", "left": "1.5rem", "right": "1.5rem" } },
+        ":hover": { "color": { "background": "var(--wp--preset--color--zout)", "text": "var(--wp--preset--color--nacht)" } }
+      }
+    }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Header", "area": "header" },
+    { "name": "footer", "title": "Footer", "area": "footer" }
+  ]
+}
