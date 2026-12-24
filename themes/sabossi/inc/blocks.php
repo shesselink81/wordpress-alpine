@@ -77,7 +77,7 @@ function sabossi_render_drums(): string {
 function sabossi_render_agenda(): string {
 	$gigs = sabossi_upcoming_gigs();
 	if ( ! $gigs ) {
-		return '<p>Er staan nu geen optredens gepland. Nieuwe data verschijnen eerst op <a href="https://www.instagram.com/djsabossi/">Instagram</a>.</p>';
+		return '<p>Er staan nu geen optredens gepland. Volg Sabossi op <a href="https://www.instagram.com/djsabossi/">Instagram</a> voor nieuws.</p>';
 	}
 	$html = '';
 	foreach ( $gigs as $gig ) {
