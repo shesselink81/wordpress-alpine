@@ -1,0 +1,69 @@
+name: Nginx update
+
+# Rebuilds the images as soon as the nginx base image ships a newer nginx
+# (or a newer Alpine package release of it). Warns when nginx.org has a newer
+# stable branch. See .github/scripts/nginx-update.sh.
+
+on:
+  schedule:
+    - cron: '11 */6 * * *'   # every 6 hours
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only report, change nothing'
+        type: boolean
+        default: false
+
+concurrency:
+  group: nginx-update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # push the NGINX_MIN_VERSION bump to main
+      actions: write    # start auto-tag.yml
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Setup Docker buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Check nginx base image
+        id: check
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: bash .github/scripts/nginx-update.sh
+
+      - name: Commit and push
+        if: steps.check.outputs.updated == 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add wordpress-alpine/nginx/Dockerfile
+          git commit -m "fix: rebuild nginx-alpine on nginx ${VERSION}"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git pull --rebase origin main
+          done
+          echo "::error::Could not push nginx ${VERSION} update to main"
+          exit 1
+
+      # Pushes made with GITHUB_TOKEN don't trigger workflows, so start the
+      # release (tag, image builds, chart update + packaging) explicitly.
+      - name: Start release
+        if: steps.check.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run auto-tag.yml --repo "${{ github.repository }}" --ref main
