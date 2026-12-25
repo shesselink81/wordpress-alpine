@@ -1,7 +1,7 @@
 /*
 Theme Name: Sabossi
 Description: Thema voor techno-dj Sabossi: een speelbare drumcomputer, een agenda en boekingen.
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -61,6 +61,12 @@ html { scroll-behavior: smooth; }
 .sb-past { list-style: none; margin: 1.25rem 0 0; padding: 0; border-top: 1px solid var(--wp--preset--color--lijn); }
 .sb-past li { padding-block: 1rem; border-bottom: 1px solid var(--wp--preset--color--lijn); color: var(--wp--preset--color--mist); }
 .sb-past strong { font-family: var(--wp--preset--font-family--anybody); font-weight: 800; font-size: var(--wp--preset--font-size--groot); line-height: 1.2; color: var(--wp--preset--color--zout); }
+
+/* Photos and video */
+.sb-media figure { margin: 0; }
+.sb-media img, .sb-media video { display: block; width: 100%; }
+.sb-media video { background: var(--wp--preset--color--paneel); }
+.sb-media figcaption { margin: .625rem 0 0; text-align: left; font-size: var(--wp--preset--font-size--klein); color: var(--wp--preset--color--mist); }
 
 .sb-section { padding-block: clamp(4rem, 9vw, 8rem); }
 .sb-section h2 { margin-top: 0; }
